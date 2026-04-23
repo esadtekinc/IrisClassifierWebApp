@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iris Flower Classifier</title>
+  <meta name="description" content="A PyTorch-powered Iris flower species classifier. Enter measurements and get an instant AI prediction." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <!-- Background blobs -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <main class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">🌸</div>
+      <h1 class="title">Iris Classifier</h1>
+      <p class="subtitle">PyTorch Neural Network · 3-Class Prediction</p>
+    </header>
+
+    <!-- Card: Input -->
+    <section class="card" id="input-card">
+      <h2 class="card-title">Enter Measurements <span class="unit-hint">(cm)</span></h2>
+
+      <form id="predict-form" novalidate>
+        <div class="input-grid">
+          <div class="field-group">
+            <label for="sepal-length">Sepal Length</label>
+            <div class="input-wrapper">
+              <input id="sepal-length" type="number" step="0.1" min="0" placeholder="e.g. 5.1" required />
+              <span class="input-unit">cm</span>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="sepal-width">Sepal Width</label>
+            <div class="input-wrapper">
+              <input id="sepal-width" type="number" step="0.1" min="0" placeholder="e.g. 3.5" required />
+              <span class="input-unit">cm</span>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="petal-length">Petal Length</label>
+            <div class="input-wrapper">
+              <input id="petal-length" type="number" step="0.1" min="0" placeholder="e.g. 1.4" required />
+              <span class="input-unit">cm</span>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="petal-width">Petal Width</label>
+            <div class="input-wrapper">
+              <input id="petal-width" type="number" step="0.1" min="0" placeholder="e.g. 0.2" required />
+              <span class="input-unit">cm</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Fill Buttons -->
+        <div class="quick-fill">
+          <span class="quick-label">Quick fill:</span>
+          <button type="button" class="chip" id="btn-setosa" title="Iris Setosa sample">Setosa</button>
+          <button type="button" class="chip" id="btn-versicolor" title="Iris Versicolor sample">Versicolor</button>
+          <button type="button" class="chip" id="btn-virginica" title="Iris Virginica sample">Virginica</button>
+        </div>
+
+        <button type="submit" class="btn-predict" id="submit-btn">
+          <span class="btn-text">Predict Species</span>
+          <span class="btn-spinner" id="spinner" hidden>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+            </svg>
+          </span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Card: Result (hidden initially) -->
+    <section class="card result-card" id="result-card" hidden>
+      <div class="result-header">
+        <div class="result-icon" id="result-icon">🌸</div>
+        <div>
+          <p class="result-label">Predicted Species</p>
+          <h2 class="result-name" id="result-name">—</h2>
+        </div>
+      </div>
+
+      <div class="prob-section">
+        <p class="prob-title">Class Probabilities</p>
+        <div class="prob-bars" id="prob-bars"></div>
+      </div>
+    </section>
+
+    <!-- Error message -->
+    <div class="error-box" id="error-box" hidden>
+      <span>⚠️</span> <span id="error-text">Something went wrong.</span>
+    </div>
+
+    <footer class="footer">Built with FastAPI &amp; PyTorch</footer>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
